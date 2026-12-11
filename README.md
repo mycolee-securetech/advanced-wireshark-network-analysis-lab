@@ -57,6 +57,82 @@ Each exercise will include:
 - Security significance
 - Screenshots and packet capture evidence
 
+## Exercise 1: Advanced Display Filters and ICMP Traffic Analysis
+
+### 1. Objective
+
+The objective of this exercise was to capture live network traffic using Wireshark, generate ICMP traffic, and apply a display filter to isolate specific packets for investigation.
+
+### 2. Lab Environment
+
+- Operating System: Kali Linux
+- Analysis Tool: Wireshark
+- Network Interface: eth1 (NAT)
+- Kali IP Address: 10.0.3.15
+- Destination IP Address: 8.8.8.8
+
+### 3. Commands and Filters Used
+
+**Command to check the network interface:**
+
+```bash
+ip addr show eth1
+```
+
+**Command to generate ICMP traffic:**
+
+```bash
+ping -c 10 8.8.8.8
+```
+
+**Wireshark Display Filter:**
+
+```text
+icmp
+```
+
+### 4. Explanation
+
+The `ip addr show eth1` command was used to verify the network interface and identify its assigned IP address.
+
+The ping command sent 10 ICMP Echo Requests to 8.8.8.8 and received responses.
+
+The Wireshark display filter `icmp` isolated ICMP packets from the captured network traffic.
+
+### 5. Results and Findings
+
+The ping test produced the following results:
+
+- Packets transmitted: 10
+- Packets received: 10
+- Packet loss: 0%
+- Average response time: 44.948 ms
+
+Wireshark successfully displayed ICMP Echo Requests and Echo Replies.
+
+This confirmed that the Kali machine was communicating with the destination and that Wireshark could capture and isolate the traffic.
+
+### 6. Security Relevance
+
+ICMP traffic analysis helps security analysts understand network connectivity and identify unusual patterns.
+
+It can also support investigations involving unexpected ping activity, network reconnaissance, and connectivity problems.
+
+### 7. Evidence
+
+- Screenshot: `exercise-01-icmp-display-filter.png`
+- Packet capture: `exercise-01-icmp-traffic.pcap`
+
+![Exercise 1 - ICMP Display Filter](screenshots/exercise-01-icmp-display-filter.png)
+
+The PCAP file was saved locally for further packet inspection.
+
+### 8. Key Learning
+
+I learned how to capture live network traffic, generate ICMP packets, apply Wireshark display filters, and distinguish between Echo Requests and Echo Replies.
+
+**Exercise Status: Completed**
+
 ## Learning Outcomes
 
 By completing this project, I aim to strengthen my ability to:
